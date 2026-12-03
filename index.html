@@ -42,7 +42,7 @@ footer{text-align:center;padding:34px 20px;background:#394632;color:#f0e1c3}.cre
 <header><div class="header-inner"><a class="brand" href="#home"><span class="brand-zh">餘燼之後</span><span class="brand-en">THE FADING EMBER</span></a><nav><a href="#atlas">大陸地誌</a><a href="#races">種族圖鑑</a><a href="#people">人物列傳</a><a href="#faith">神祇信仰</a><a href="#history">世界歷史</a><a href="#tales">冒險手札</a></nav></div></header>
 <section class="hero" id="hero"><div class="hero-paper"><span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl" aria-hidden="true"></span><div class="hero-shade"></div><div class="eyebrow">THE FADING EMBER</div><h1>餘燼之後</h1><h2>艾林多軼聞錄</h2><p>翻開大陸的古老紀錄，沿著城鎮、族裔、神祇與舊時傳聞，踏上屬於你的旅程。</p><a class="btn" href="#atlas">探索艾林多</a><div class="seal" aria-hidden="true"></div></div></section>
 <main id="main"></main>
-<footer>THE FADING EMBER · 餘燼之後<div class="edition">CODEX · EDITION XXVII</div><div class="credits">插畫皆為暫用視覺參考，並非正式角色設定。<details><summary>美術素材與授權</summary><div id="art-credits"></div></details></div></footer>
+<footer>THE FADING EMBER · 餘燼之後<div class="edition">CODEX · EDITION XXVIII</div><div class="credits">插畫皆為暫用視覺參考，並非正式角色設定。<details><summary>美術素材與授權</summary><div id="art-credits"></div></details></div></footer>
 <script src="data.js?v=20"></script>
 <script>
 const main=document.querySelector('#main');const hero=document.querySelector('#hero');
@@ -87,6 +87,9 @@ let pageTurning=false,pendingPage=false;
 function curlPage(){}
 function turnRoute(){
  if(pageTurning){pendingPage=true;return}
+ const route=(location.hash.slice(1)||'home').split('/');
+ const isEntry=(route[0]==='entry'&&route.length>=3)||(route.length>1&&/^\d+$/.test(route[1]));
+ if(!isEntry){window.scrollTo({top:0,behavior:'instant'});render();return}
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){window.scrollTo({top:0,behavior:'instant'});render();window.scrollTo({top:0,behavior:'instant'});return}
  pageTurning=true;pendingPage=false;
  const sheet=document.createElement('div');sheet.className='full-page-turn';sheet.setAttribute('aria-hidden','true');
@@ -109,9 +112,10 @@ let revealObserver;
 function initScrollReveal(){
  if(revealObserver)revealObserver.disconnect();
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- revealObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('is-visible');revealObserver.unobserve(e.target)}}},{threshold:0,rootMargin:'0px 0px -35px 0px'});
- const top=document.querySelector('header')?.getBoundingClientRect().bottom||0;
- main.querySelectorAll('.card,.record-art,.record-body > *, .sectionhead,.section-english,.intro').forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight-35){return}el.classList.add('scroll-reveal');el.style.transitionDelay=(i%3)*55+'ms';revealObserver.observe(el)});
+ revealObserver=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){e.target.classList.add('is-visible');revealObserver.unobserve(e.target)}}},{threshold:0,rootMargin:'0px 0px -12px 0px'});
+ const targets=[...main.querySelectorAll('.card,.record-art,.record-body > *, .sectionhead,.section-english,.intro,.record-title,.record-subtitle,.record-meta,.record-kicker,.back-row,.search')];
+ if(!hero.classList.contains('hidden'))targets.unshift(...hero.querySelectorAll('.eyebrow,h1,h2,p,.btn'));
+ targets.forEach((el,i)=>{if(el.classList.contains('is-visible'))return;el.classList.add('scroll-reveal');el.style.transitionDelay=(i%3)*55+'ms';revealObserver.observe(el)});
 }
 function render(){renderContent();initScrollReveal()}
 const creditBox=document.querySelector('#art-credits');if(creditBox){const licenseLinks={'CC0':'https://creativecommons.org/publicdomain/zero/1.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','Free Art License':'https://artlibre.org/licence/lal/en/','Public domain':'https://creativecommons.org/publicdomain/mark/1.0/'};for(const [name,p] of Object.entries(portraitArt)){const line=h('div','',name+'：'+p.author+' · ');const a=h('a','',p.file);a.href=p.url;a.target='_blank';a.rel='noopener';const l=h('a','',p.license);l.href=licenseLinks[p.license]||p.url;l.target='_blank';l.rel='noopener';line.append(a,document.createTextNode(' · '),l);creditBox.append(line)}for(const f of new Set([...Object.values(artMap.home),...Object.values(artMap.atlas),'Corner Ornament Gold Up Left.png','Corner Ornament Gold Up Right.png','Corner Ornament Gold Down Right.png','Pergament.1.jpg'])){const line=h('div','');const a=h('a','',f);a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';line.append(a);creditBox.append(line)}}
