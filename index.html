@@ -135,13 +135,33 @@ main{padding-inline:10px}.record{padding:23px}.record::after{inset:10px}
 .card{padding-inline:18px}.chapter-grid{grid-template-columns:minmax(0,1fr)}
 .hero-paper{padding-inline:24px}.record-body{font-size:15px}
 }
+
+/* Pointer feedback and shrinking sticky navigation */
+header{background:linear-gradient(180deg,rgba(52,66,56,.96),rgba(52,66,56,.87));box-shadow:none;transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease,-webkit-backdrop-filter .35s ease}
+header.shrink{background:rgba(52,66,56,.88);box-shadow:0 4px 15px rgba(43,34,22,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+header .header-inner{transition:padding .35s cubic-bezier(.22,.61,.36,1),gap .35s ease}
+header .brand{transition:gap .35s ease}
+header .brand-zh,header .brand-en,header nav a,header .menu-toggle{transition:font-size .35s ease,padding .35s ease,letter-spacing .35s ease}
+header.shrink .header-inner{padding-top:8px;padding-bottom:8px;gap:20px}
+header.shrink .brand{gap:4px}
+header.shrink .brand-zh{font-size:19px}
+header.shrink .brand-en{font-size:8px}
+header.shrink nav a{padding-top:6px;padding-bottom:6px}
+@media(max-width:1050px){header.shrink .header-inner{gap:5px}}
+@media(max-width:620px){header.shrink .header-inner{padding:7px 16px;gap:6px}header.shrink .brand-zh{font-size:17px}header.shrink .brand-en{font-size:8px}header.shrink .menu-toggle{padding:6px 10px}header.shrink nav a{padding-top:5px;padding-bottom:5px}}
+.click-ripple-layer{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
+.click-ripple{position:absolute;width:var(--ripple-size,128px);height:var(--ripple-size,128px);margin-left:calc(var(--ripple-size,128px) / -2);margin-top:calc(var(--ripple-size,128px) / -2);border-radius:50%;pointer-events:none;transform:scale(0);opacity:0;animation:clickRipple .85s cubic-bezier(.12,.75,.18,1) forwards}
+.click-ripple.fill{background:var(--ripple-ink,var(--gold));--ripple-alpha:.20}
+.click-ripple.ring{border:1.5px solid var(--ripple-ink,var(--gold));--ripple-alpha:.68;animation-delay:.12s}
+@keyframes clickRipple{0%{transform:scale(0);opacity:var(--ripple-alpha)}100%{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){header,header .header-inner,header .brand,header .brand-zh,header .brand-en,header nav a,header .menu-toggle{transition:none!important}.click-ripple-layer{display:none}}
 </style>
 </head>
 <body>
 <header><div class="header-inner"><a class="brand" href="#home"><span class="brand-zh">餘燼之後</span><span class="brand-en">THE FADING EMBER</span></a><nav><a href="#atlas">大陸地誌</a><a href="#races">種族圖鑑</a><a href="#people">人物列傳</a><a href="#faith">神祇信仰</a><a href="#history">世界歷史</a><a href="#tales">冒險手札</a></nav></div></header>
 <section class="hero" id="hero"><div class="hero-paper"><span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl" aria-hidden="true"></span><div class="hero-shade"></div><div class="eyebrow">THE FADING EMBER</div><h1>餘燼之後</h1><h2>艾林多軼聞錄</h2><p>翻開大陸的古老紀錄，沿著城鎮、族裔、神祇與舊時傳聞，踏上屬於你的旅程。</p><a class="btn" href="#atlas">探索艾林多</a><div class="seal" aria-hidden="true"></div></div></section>
 <main id="main"></main>
-<footer>THE FADING EMBER · 餘燼之後<div class="edition">CODEX · EDITION XXXVI</div><div class="credits">插畫皆為暫用視覺參考，並非正式角色設定。<details><summary>美術素材與授權</summary><div id="art-credits"></div></details></div></footer>
+<footer>THE FADING EMBER · 餘燼之後<div class="edition">CODEX · EDITION XXXVII</div><div class="credits">插畫皆為暫用視覺參考，並非正式角色設定。<details><summary>美術素材與授權</summary><div id="art-credits"></div></details></div></footer>
 <script src="data.js?v=20"></script>
 <script>
 const main=document.querySelector('#main');const hero=document.querySelector('#hero');
@@ -225,5 +245,27 @@ function initScrollReveal(){
 }
 function render(){renderContent();renderedRoute=location.hash.slice(1)||'home';initScrollReveal();updateProgress();document.title=(document.querySelector('.record-title,.sectionhead')?.textContent||'艾林多軼聞錄')+'｜餘燼之後';menuToggle.setAttribute('aria-expanded','false');navMenu.classList.remove('nav-open')}
 const navMenu=document.querySelector('header nav');navMenu.id='main-navigation';const menuToggle=h('button','menu-toggle','章節目錄　＋');menuToggle.type='button';menuToggle.setAttribute('aria-controls',navMenu.id);menuToggle.setAttribute('aria-expanded','false');navMenu.before(menuToggle);menuToggle.onclick=()=>{const open=navMenu.classList.toggle('nav-open');menuToggle.setAttribute('aria-expanded',String(open))};const progress=h('div','reading-progress');const bar=h('span','');progress.append(bar);document.querySelector('header').append(progress);function updateProgress(){const doc=document.documentElement;const max=doc.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'}window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);const creditBox=document.querySelector('#art-credits');if(creditBox){const licenseLinks={'CC0':'https://creativecommons.org/publicdomain/zero/1.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','Free Art License':'https://artlibre.org/licence/lal/en/','Public domain':'https://creativecommons.org/publicdomain/mark/1.0/'};for(const [name,p] of Object.entries(portraitArt)){const line=h('div','',name+'：'+p.author+' · ');const a=h('a','',p.file);a.href=p.url;a.target='_blank';a.rel='noopener';const l=h('a','',p.license);l.href=licenseLinks[p.license]||p.url;l.target='_blank';l.rel='noopener';line.append(a,document.createTextNode(' · '),l);creditBox.append(line)}for(const f of new Set([...Object.values(artMap.home),...Object.values(artMap.atlas),'Corner Ornament Gold Up Left.png','Corner Ornament Gold Up Right.png','Corner Ornament Gold Down Right.png','Pergament.1.jpg'])){const line=h('div','');const a=h('a','',f);a.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';line.append(a);creditBox.append(line)}}
-document.querySelector('.hero .btn').addEventListener('click',e=>{e.preventDefault();if(location.hash!=='#atlas')location.hash='atlas';else turnRoute()});window.addEventListener('hashchange',turnRoute);render();
+document.querySelector('.hero .btn').addEventListener('click',e=>{e.preventDefault();if(location.hash!=='#atlas')location.hash='atlas';else turnRoute()});
+/* Delegated pointer feedback survives route changes and permits overlapping ripples. */
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const stickyHeader=document.querySelector('header');
+let headerFrame=0;
+function syncStickyHeader(){headerFrame=0;const y=Math.max(0,window.scrollY);const shrunk=stickyHeader.classList.contains('shrink');if(!shrunk&&y>64)stickyHeader.classList.add('shrink');else if(shrunk&&y<24)stickyHeader.classList.remove('shrink')}
+window.addEventListener('scroll',()=>{if(!headerFrame)headerFrame=requestAnimationFrame(syncStickyHeader)},{passive:true});
+window.addEventListener('pageshow',syncStickyHeader);
+syncStickyHeader();
+const rippleLayer=h('div','click-ripple-layer');rippleLayer.setAttribute('aria-hidden','true');document.body.append(rippleLayer);
+document.addEventListener('pointerdown',event=>{
+ if(motionPreference.matches||event.button!==0||!(event.target instanceof Element)||event.target.closest('input,textarea,select,.soft-page-turn'))return;
+ const region=event.target.closest('header,main,.hero-paper,footer');if(!region)return;
+ const dark=!!event.target.closest('header,footer,.btn,.back-link,.menu-toggle');
+ const ink=dark?'var(--gold-2)':'var(--gold)';
+ const size=event.pointerType==='touch'?144:128;
+ for(const type of ['fill','ring']){
+ const ripple=h('span','click-ripple '+type);ripple.style.left=event.clientX+'px';ripple.style.top=event.clientY+'px';ripple.style.setProperty('--ripple-size',size+'px');ripple.style.setProperty('--ripple-ink',ink);
+ rippleLayer.append(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});setTimeout(()=>ripple.remove(),1100)
+ }
+},{passive:true});
+
+window.addEventListener('hashchange',turnRoute);render();
 </script></body></html>
