@@ -171,13 +171,22 @@ header.shrink nav a{padding-top:6px;padding-bottom:6px}
 .grid:has(>.card :focus-visible,>.card:focus-visible)>.card:not(:focus-within){opacity:.56;filter:blur(1px) saturate(.6);transform:scale(.95);transition-delay:0s}
 .grid:has(>.card :focus-visible,>.card:focus-visible)>.card:focus-within{opacity:1;filter:none;transform:translateY(-5px) scale(1.04);z-index:6;transition-delay:0s}
 @media(prefers-reduced-motion:reduce){.scroll-reveal,.grid>.card{opacity:1!important;translate:none!important;transform:none!important;filter:none!important;transition:none!important}}
+
+/* Directional navigation underline */
+header nav a{text-decoration:none;isolation:isolate}
+header nav a[aria-current=page]{text-decoration:none}
+header nav a::after{content:'';position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--gold-2);pointer-events:none;transform:scaleX(0);transform-origin:right center;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+header nav a:hover::after,header nav a:focus-visible::after,header nav a[aria-current=page]::after{transform:scaleX(1);transform-origin:left center}
+header nav a:focus-visible{outline:1px solid var(--gold-2);outline-offset:2px}
+@media(max-width:620px){header nav a::after{left:8px;right:8px;bottom:2px}}
+@media(prefers-reduced-motion:reduce){header nav a::after{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="header-inner"><a class="brand" href="#home"><span class="brand-zh">餘燼之後</span><span class="brand-en">THE FADING EMBER</span></a><nav><a href="#atlas">大陸地誌</a><a href="#races">種族圖鑑</a><a href="#people">人物列傳</a><a href="#faith">神祇信仰</a><a href="#history">世界歷史</a><a href="#tales">冒險手札</a></nav></div></header>
 <section class="hero" id="hero"><div class="hero-paper"><span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl" aria-hidden="true"></span><div class="hero-shade"></div><div class="eyebrow">THE FADING EMBER</div><h1>餘燼之後</h1><h2>艾林多軼聞錄</h2><p>翻開大陸的古老紀錄，沿著城鎮、族裔、神祇與舊時傳聞，踏上屬於你的旅程。</p><a class="btn" href="#atlas">探索艾林多</a><div class="seal" aria-hidden="true"></div></div></section>
 <main id="main"></main>
-<footer>THE FADING EMBER · 餘燼之後<div class="edition">CODEX · EDITION XXXVIII</div><div class="credits">插畫皆為暫用視覺參考，並非正式角色設定。<details><summary>美術素材與授權</summary><div id="art-credits"></div></details></div></footer>
+<footer>THE FADING EMBER · 餘燼之後<div class="edition">CODEX · EDITION XXXIX</div><div class="credits">插畫皆為暫用視覺參考，並非正式角色設定。<details><summary>美術素材與授權</summary><div id="art-credits"></div></details></div></footer>
 <script src="data.js?v=20"></script>
 <script>
 const main=document.querySelector('#main');const hero=document.querySelector('#hero');
